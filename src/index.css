@@ -1,0 +1,113 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  height: 100vh;
+  position: fixed;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+.controlButton.pressed {
+  background-color: #03f363;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.controlPanel {
+  background-color: #b5aee678;
+}
+.controlSlider {
+  width: 80vw;
+  accent-color: #01af00;
+  mix-blend-mode: darken;
+}
+
+.controlSlider::-webkit-slider-runnable-track {
+  background-color: rgba(37, 41, 166, 0);
+  color: #213547;
+}  
+.controlSlider::-webkit-slider-thumb {
+  color: red;
+
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 10px;
+
+}
+.controlButton {
+  background-color: #05095a;
+}
+.controlSliderBody {
+  border-style: outset;
+  border-radius: 19px;
+  border-bottom: double;
+  margin: 7px;
+  padding: 2px;
+  background-color: #ff980091;
+}
+.sliderTop {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px;
+
+}
+.block {
+  border-style:outset;
+}
