@@ -72,6 +72,16 @@ const testPlan = {
                     "label":"button 2",
                 }
             ]
+        },{
+            "type":"pad",
+            "body": {
+                "pad-type":"regular",
+                "osc-address":[
+                    "/pad/x",
+                    "/pad/y"
+                ]
+
+            }
         }
     ],}
 

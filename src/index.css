@@ -111,3 +111,11 @@ button:hover {
 .block {
   border-style:outset;
 }
+.controlPad {
+  height: 20vh;
+  width: 40vh;
+  background-color: #cec9c9;
+  border-style: double;
+  border-radius: 9px;
+  border-width: 2.5px;
+}

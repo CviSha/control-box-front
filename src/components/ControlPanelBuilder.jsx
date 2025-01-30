@@ -1,7 +1,8 @@
-import {React, useState} from "react";
+import {React, useState, useEffect} from "react";
 import { Plan } from "./Plan.jsx";
-import ControlSlider from "./ControlSlider.jsx"
-import ControlButton from "./ControlButton.jsx"
+import ControlSlider from "./ControlSlider.jsx";
+import ControlButton from "./ControlButton.jsx";
+import ControlPad from "./ControlPad.jsx";
 //import { selectOptions } from "@testing-library/user-event/dist/types/utility/selectOptions.js";
 
 
@@ -77,6 +78,22 @@ function ButtonsControlBlock(plan, indx, sendMsgHandle) {
         })}
       </div>)
 }
+function PadControlBlock(plan, indx, sendMsgHandle) {
+    return (
+      <div
+        className = 'pad block'
+        role = 'controlPanelBlock'
+      >
+        <ControlPad
+          plan = {plan['body']}
+          adr = {indx}
+          sendMsgHandle={sendMsgHandle}
+          key={`controlPad_${indx}`}/>
+      </div>
+    )
+
+
+}
 function ControlSlider_local(props) {
     const [sVal, setSVal] = useState(0)
     return (<div
@@ -106,6 +123,7 @@ function NewBlock(props) {
         'header': HeaderControlBlock,
         'sliders':SlidersControlBlock,
         'buttons':ButtonsControlBlock,
+        'pad':PadControlBlock,
     }
     const _plan = props.plan
     var blockIndex = props.blockIndex
@@ -124,33 +142,7 @@ function ControlPanel(props) {
     const addressBook = window.addressBook;
     const hostIp = window.hostIp;
     const [plan, setPlan] = useState(planObj.plan)
-    const [backAlive, setBackAlive] = useState(false);
-
-    const isBackAlive = () => {
-        const _url = `${hostIp}/health`;
-        fetch(_url,{
-            method:'GET',
-            headers: {
-                "Content-Type": "application/json"
-            },}).then((response) => {
-                  if(response.status === 200) {
-                    setBackAlive(true) 
-                  } else {
-                    setBackAlive(false)
-                  }
-            })}
     
-    async function checkMyBack() {
-      const delay = (ms) => new Promise(
-        resolve => setTimeout(resolve, ms)
-      );
-      do {
-        isBackAlive();
-        console.log(`back status: ${backAlive}`)
-        await delay(5000);
-      } while (true);
-    }
-    checkMyBack();
 
     const updateControllers = () => {
       console.log('updating controllers');
@@ -176,9 +168,9 @@ function ControlPanel(props) {
         })   
     }
     useEffect(()=> {
-      const key = setInterval(() => {
+      console.log('control panel init')
 
-      })
+      
     },[])
     
 
@@ -192,7 +184,7 @@ function ControlPanel(props) {
             className="backStatus"
             role="backStatus"
           >
-            {backAlive}
+            {'Nothing here yet'}
           </div>
           {plan.blocks.map((block, i) => {
             return <NewBlock 
