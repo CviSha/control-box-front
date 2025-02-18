@@ -3,7 +3,7 @@ import {React, useState, useEffect} from "react";
 function ControlPad(props){
     const [value, setValue] = useState([0,0]);
     var isPushedDown = false ;
-    let rect = {};
+    let rect = undefined;
     
     const oneOrLess = (f) => {
         if(f > 1){
@@ -16,10 +16,13 @@ function ControlPad(props){
     }
     
     const dragHandle = (event) => {
-        updateRects(event.target.getBoundingClientRect())
+        if (!rect) {
+            updateRects(event.target.getBoundingClientRect())
+        }
+        
         if(rect) {
             const x = oneOrLess((event.targetTouches.item(0).pageX - rect.center[0])/rect.halfW);
-            const y =oneOrLess((rect.center[1] - event.targetTouches.item(0).pageY)/rect.halfH);
+            const y = oneOrLess((rect.center[1] - event.targetTouches.item(0).pageY)/rect.halfH);
             //console.log(`x:${x},y:${y}`);
             setValue([x,y]);
             props.sendMsgHandle({
@@ -37,6 +40,7 @@ function ControlPad(props){
     }
     const updateRects =(n) => {
         //geting coordinates of center of pad 
+        rect = {};
         rect.center = [n.x + n.width/2,n.y + n.height/2];
         rect.halfW = n.width/2;
         rect.halfH = n.height/2;
