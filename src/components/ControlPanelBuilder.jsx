@@ -1,8 +1,10 @@
-import {React, useState, useEffect} from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import useWebSocket, { ReadyState} from 'react-use-websocket';
 import { Plan } from "./Plan.jsx";
 import ControlSlider from "./ControlSlider.jsx";
 import ControlButton from "./ControlButton.jsx";
 import ControlPad from "./ControlPad.jsx";
+import { findClosest } from "@testing-library/user-event/dist/types/utils/index.js";
 //import { selectOptions } from "@testing-library/user-event/dist/types/utility/selectOptions.js";
 
 
@@ -142,8 +144,24 @@ function ControlPanel(props) {
     const addressBook = window.addressBook;
     const hostIp = window.hostIp;
     const [plan, setPlan] = useState(planObj.plan)
+    const { 
+      sendMessage,
+      sendJsonMessage,
+      lastMessage,
+      readyState } = useWebSocket(hostIp , {
+        onOpen: ()=>console.log('socket opened'),
+        shouldReconnect: (closeEvent) => true,
+      })
     
+      const connectionStatus = {
+        [ReadyState.CONNECTING]: 'connecting',
+        [ReadyState.OPEN]: 'open',
+        [ReadyState.CLOSING]: 'closing',
+        [ReadyState.CLOSED]: 'closed',
+        [ReadyState.UNINSTANTIATED]: 'uninstaintiated',
+      }[readyState];
 
+ 
     const updateControllers = () => {
       console.log('updating controllers');
 
